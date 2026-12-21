@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atoms Tix Trading Hall</title>
+  <title>Zendesk Order-Trading Reconciliation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,147 +30,12 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen">
-  <!-- Entry Login Screen (Atoms Tix Trading Hall) -->
-  <main id="portalLoginScreen" class="min-h-screen flex items-center justify-center px-4 py-10">
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm max-w-md w-full space-y-5">
-      <div class="space-y-1.5">
-        <div class="inline-flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white font-bold text-sm">AT</span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
-            Portal Login
-          </span>
-        </div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Atoms Tix Trading Hall</h1>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Sign in to open the Admin Page or your Agent Page.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 border border-slate-200" role="tablist" aria-label="Login role">
-        <button
-          id="loginRoleAgentBtn"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          class="py-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer"
-        >
-          Agent Login
-        </button>
-        <button
-          id="loginRoleAdminBtn"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          class="py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer"
-        >
-          Admin Login
-        </button>
-      </div>
-
-      <div id="portalLoginError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800"></div>
-
-      <form id="portalLoginForm" class="space-y-3.5">
-        <div>
-          <label for="portalUsernameInput" class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
-          <input
-            id="portalUsernameInput"
-            type="text"
-            autocomplete="username"
-            placeholder="agent1"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label for="portalPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-          <input
-            id="portalPasswordInput"
-            type="password"
-            autocomplete="current-password"
-            placeholder="••••••••"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
-        <button
-          type="submit"
-          class="w-full px-4 py-2.5 text-sm font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
-        >
-          Enter Trading Hall
-        </button>
-      </form>
-
-      <div id="portalLoginHint" class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-        Agent demo: <span class="font-mono text-slate-700">agent1</span> / <span class="font-mono text-slate-700">123</span>
-      </div>
-    </section>
-  </main>
-
-  <div id="appShell" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
     <!-- Header -->
-    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-      <div>
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white font-bold text-sm">9x</span>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-            Zendesk Order-Trading Reconciliation
-          </h1>
-        </div>
-        <p class="text-sm text-slate-600 mt-1">
-          Reconcile 9-order call batches per agreement name (unlimited tickets per agent), highlight leftovers, and match 1-to-1 agent swaps.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 mr-1" role="group" aria-label="View mode">
-          <button
-            id="viewAdminBtn"
-            type="button"
-            class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer"
-          >
-            Admin View
-          </button>
-          <button
-            id="viewAgentBtn"
-            type="button"
-            class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer"
-          >
-            Agent View
-          </button>
-        </div>
-        <button
-          id="loadSampleBtn"
-          type="button"
-          class="px-4 py-2.5 text-sm font-medium rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
-        >
-          Load Sample CSV
-        </button>
-        <button
-          id="openTradeModalBtn"
-          type="button"
-          class="px-4 py-2.5 text-sm font-medium rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer"
-        >
-          Trade Orders
-        </button>
-        <button
-          id="togglePasteBtn"
-          type="button"
-          class="px-4 py-2.5 text-sm font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
-        >
-          Paste CSV Text
-        </button>
-        <button
-          id="clearDataBtn"
-          type="button"
-          class="px-3.5 py-2.5 text-sm font-medium rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition cursor-pointer"
-        >
-          Clear
-        </button>
-        <button
-          id="portalSignOutBtn"
-          type="button"
-          class="px-3.5 py-2.5 text-sm font-medium rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition cursor-pointer"
-        >
-          Log Out
-        </button>
-      </div>
+    <header class="py-2 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wider uppercase text-slate-900">
+        ATOMS TICKET TRADE
+      </h1>
     </header>
 
     <!-- Toast / Message Banner -->
@@ -478,48 +343,48 @@
       </div>
 
       <!-- Leftovers & Trades Sheet -->
-      <div id="panelLeftovers" class="p-4 sm:p-6 space-y-6">
-        <div id="leftoversTableSection" class="overflow-x-auto">
-          <table class="min-w-full text-sm border-collapse">
+      <div id="panelLeftovers" class="p-4 sm:p-6 flex flex-col justify-between min-h-[1260px] gap-4">
+        <div id="leftoversTableSection" class="overflow-x-auto flex-1">
+          <table class="w-full table-fixed text-sm border-collapse">
             <thead>
               <tr class="bg-slate-100 text-slate-700 text-left border-b border-slate-200">
-                <th class="py-3 px-4 font-semibold">
-                  <button type="button" data-sort-key="agent" class="sort-header-btn inline-flex items-center gap-1 hover:text-blue-600 cursor-pointer select-none">
+                <th class="w-[18%] py-3 px-4 font-semibold whitespace-nowrap">
+                  <button type="button" data-sort-key="agent" class="sort-header-btn inline-flex items-center gap-1 whitespace-nowrap hover:text-blue-600 cursor-pointer select-none">
                     <span>Agent Name</span>
                     <span class="sort-indicator text-[11px] text-slate-400" data-sort-indicator="agent">↕</span>
                   </button>
                 </th>
-                <th class="py-3 px-4 font-semibold">
-                  <button type="button" data-sort-key="agreement" class="sort-header-btn inline-flex items-center gap-1 hover:text-blue-600 cursor-pointer select-none">
+                <th class="w-[22%] py-3 px-4 font-semibold whitespace-nowrap">
+                  <button type="button" data-sort-key="agreement" class="sort-header-btn inline-flex items-center gap-1 whitespace-nowrap hover:text-blue-600 cursor-pointer select-none">
                     <span>Agreement Name</span>
                     <span class="sort-indicator text-[11px] text-slate-400" data-sort-indicator="agreement">↕</span>
                   </button>
                 </th>
-                <th class="py-3 px-4 font-semibold text-right">
-                  <button type="button" data-sort-key="count" class="sort-header-btn inline-flex items-center justify-end gap-1 w-full hover:text-blue-600 cursor-pointer select-none">
+                <th class="w-[10%] py-3 px-4 font-semibold text-right whitespace-nowrap">
+                  <button type="button" data-sort-key="count" class="sort-header-btn inline-flex items-center justify-end gap-1 w-full whitespace-nowrap hover:text-blue-600 cursor-pointer select-none">
                     <span>Order Count</span>
                     <span class="sort-indicator text-[11px] text-slate-400" data-sort-indicator="count">↕</span>
                   </button>
                 </th>
-                <th class="py-3 px-4 font-semibold text-right">
-                  <button type="button" data-sort-key="ordersToNext9" class="sort-header-btn inline-flex items-center justify-end gap-1 w-full hover:text-blue-600 cursor-pointer select-none">
+                <th class="w-[12%] py-3 px-4 font-semibold text-right whitespace-nowrap">
+                  <button type="button" data-sort-key="ordersToNext9" class="sort-header-btn inline-flex items-center justify-end gap-1 w-full whitespace-nowrap hover:text-blue-600 cursor-pointer select-none">
                     <span>Orders to Next 9</span>
                     <span class="sort-indicator text-[11px] text-slate-400" data-sort-indicator="ordersToNext9">↕</span>
                   </button>
                 </th>
-                <th class="py-3 px-4 font-semibold">
-                  <button type="button" data-sort-key="status" class="sort-header-btn inline-flex items-center gap-1 hover:text-blue-600 cursor-pointer select-none">
+                <th class="w-[12%] py-3 px-4 font-semibold whitespace-nowrap">
+                  <button type="button" data-sort-key="status" class="sort-header-btn inline-flex items-center gap-1 whitespace-nowrap hover:text-blue-600 cursor-pointer select-none">
                     <span>Status</span>
                     <span class="sort-indicator text-[11px] text-slate-400" data-sort-indicator="status">↕</span>
                   </button>
                 </th>
-                <th class="py-3 px-4 font-semibold">
-                  <button type="button" data-sort-key="storeName" class="sort-header-btn inline-flex items-center gap-1 hover:text-blue-600 cursor-pointer select-none">
+                <th class="w-[16%] py-3 px-4 font-semibold whitespace-nowrap">
+                  <button type="button" data-sort-key="storeName" class="sort-header-btn inline-flex items-center gap-1 whitespace-nowrap hover:text-blue-600 cursor-pointer select-none">
                     <span>Store Name</span>
                     <span class="sort-indicator text-[11px] text-slate-400" data-sort-indicator="storeName">↕</span>
                   </button>
                 </th>
-                <th class="py-3 px-4 font-semibold text-right">Action</th>
+                <th class="w-[10%] py-3 px-4 font-semibold text-right whitespace-nowrap">Action</th>
               </tr>
             </thead>
             <tbody id="leftoversTableBody" class="divide-y divide-slate-100">
@@ -528,6 +393,43 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div id="ticketPaginationBar" class="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t border-slate-200 text-xs text-slate-600">
+          <div id="ticketPageSummary" class="font-medium">Showing 0–0 of 0 tickets</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="ticketPrevPageBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            >
+              Prev
+            </button>
+            <span id="ticketPageIndicator" class="px-2 font-semibold text-slate-800">Page 1 of 1</span>
+            <button
+              id="ticketNextPageBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            >
+              Next
+            </button>
+            <form id="ticketJumpForm" class="inline-flex items-center gap-1.5 ml-1">
+              <label for="ticketJumpInput" class="text-slate-500">Jump to</label>
+              <input
+                id="ticketJumpInput"
+                type="number"
+                min="1"
+                value="1"
+                class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <button
+                type="submit"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-medium hover:bg-slate-800 cursor-pointer"
+              >
+                Go
+              </button>
+            </form>
+          </div>
         </div>
       </div>
 
@@ -794,6 +696,13 @@
   </button>
 
   <script>
+    /**
+     * Sample CSV illustrating the user's exact scenario:
+     * - Agent 1: 8 Store A + 1 Store B
+     * - Agent 2: 8 Store B + 1 Store A
+     * - Agent 3: 9 Store A (full batch)
+     * - Agent 4: 18 Store C (full batch) + 2 Store A (needs trade)
+     */
     const SAMPLE_CSV = [
       'Ticket ID,Assignee,Agreement Name',
       ...Array.from({ length: 8 }, (_, i) => `${1000 + i},Agent 1,Store A`),
@@ -806,6 +715,7 @@
       '4019,Agent 4,Store A',
     ].join('\n');
 
+    // Application state
     const state = {
       headers: [],
       rows: [],
@@ -820,43 +730,33 @@
       sortKey: '',
       sortDir: 'asc',
       lastSheet2Rows: [],
+      ticketPage: 1,
+      ticketPageSize: 20,
+      lastImportedAt: '',
       tradeHistory: [],
       undoStack: [],
       modalSelectedSourceIds: new Set(),
       modalSelectedTargetIds: new Set(),
     };
 
-    const TRADE_STORAGE_KEY = 'zendesk_trade_history_v1';
-    const CREDENTIALS_STORAGE_KEY = 'atoms_tix_agent_credentials_v1';
+    const TRADE_STORAGE_KEY = 'zendesk_order_trading_history_v1';
+    const CREDENTIALS_STORAGE_KEY = 'zendesk_agent_credentials_v1';
+    const DATASET_STORAGE_KEY = 'zendesk_order_trading_dataset_v1';
+    const VIEW_STATE_STORAGE_KEY = 'zendesk_order_trading_view_state_v1';
     const DEFAULT_AGENT_CREDENTIALS = {
       agent1: { password: '123', agentName: 'Agent 1' },
     };
+
+    // Agent credentials mapping (username -> password & mapped CSV agent name)
     let AGENT_CREDENTIALS = { ...DEFAULT_AGENT_CREDENTIALS };
 
-    const ADMIN_CREDENTIALS = {
-      'shem.justiniani': { password: '321', label: 'Shem Justiniani' },
-      admin12: { password: '321', label: 'Admin' },
-    };
-
     const viewState = {
-      authenticated: false,
-      role: 'agent', // 'admin' | 'agent'
-      loginRole: 'agent', // 'admin' | 'agent'
       mode: 'admin', // 'admin' | 'agent'
       loggedInAgent: null, // { username, agentName } | null
     };
 
+    // DOM references
     const els = {
-      portalLoginScreen: document.getElementById('portalLoginScreen'),
-      appShell: document.getElementById('appShell'),
-      loginRoleAgentBtn: document.getElementById('loginRoleAgentBtn'),
-      loginRoleAdminBtn: document.getElementById('loginRoleAdminBtn'),
-      portalLoginForm: document.getElementById('portalLoginForm'),
-      portalLoginError: document.getElementById('portalLoginError'),
-      portalLoginHint: document.getElementById('portalLoginHint'),
-      portalUsernameInput: document.getElementById('portalUsernameInput'),
-      portalPasswordInput: document.getElementById('portalPasswordInput'),
-      portalSignOutBtn: document.getElementById('portalSignOutBtn'),
       banner: document.getElementById('messageBanner'),
       viewAdminBtn: document.getElementById('viewAdminBtn'),
       viewAgentBtn: document.getElementById('viewAgentBtn'),
@@ -910,10 +810,17 @@
       clearTradeLogsBtn: document.getElementById('clearTradeLogsBtn'),
       leftoversTableSection: document.getElementById('leftoversTableSection'),
       leftoversTableBody: document.getElementById('leftoversTableBody'),
+      ticketPageSummary: document.getElementById('ticketPageSummary'),
+      ticketPrevPageBtn: document.getElementById('ticketPrevPageBtn'),
+      ticketNextPageBtn: document.getElementById('ticketNextPageBtn'),
+      ticketPageIndicator: document.getElementById('ticketPageIndicator'),
+      ticketJumpForm: document.getElementById('ticketJumpForm'),
+      ticketJumpInput: document.getElementById('ticketJumpInput'),
       searchInput: document.getElementById('searchInput'),
       needsTradeOnlyCheckbox: document.getElementById('needsTradeOnlyCheckbox'),
       exportSheet2Btn: document.getElementById('exportSheet2Btn'),
       exportUpdatedCsvBtn: document.getElementById('exportUpdatedCsvBtn'),
+      // Modal refs
       tradeModal: document.getElementById('tradeModal'),
       tradeModalError: document.getElementById('tradeModalError'),
       closeTradeModalBtn: document.getElementById('closeTradeModalBtn'),
@@ -942,6 +849,7 @@
       swapQtyFallback: document.getElementById('swapQtyFallback'),
       swapQtyInput: document.getElementById('swapQtyInput'),
       targetTicketList: document.getElementById('targetTicketList'),
+      // Result modal refs
       tradeResultModal: document.getElementById('tradeResultModal'),
       closeTradeResultModalBtn: document.getElementById('closeTradeResultModalBtn'),
       undoTradeResultBtn: document.getElementById('undoTradeResultBtn'),
@@ -974,6 +882,9 @@
         .replace(/"/g, '&quot;');
     }
 
+    /**
+     * Removes any parenthetical groups "(...)" and collapses extra whitespace.
+     */
     function stripParentheses(str) {
       return String(str ?? '')
         .replace(/\([^)]*\)/g, '')
@@ -1100,12 +1011,113 @@
         state.orderCol = '';
 
         populateColumnSelects();
-        els.fileMeta.textContent = `Loaded ${records.length} rows from ${sourceLabel}`;
-        els.fileMeta.classList.remove('hidden');
+        state.lastImportedAt = new Date().toLocaleString();
+        updateFileMeta(sourceLabel, records.length, false);
+        state.ticketPage = 1;
+        persistDatasetState(sourceLabel);
         hideMessage();
         renderAll();
       } catch (err) {
         showMessage(err.message || 'Unable to parse CSV file.', 'error');
+      }
+    }
+
+    function updateFileMeta(sourceLabel, rowCount, isRestored = false) {
+      if (!els.fileMeta) return;
+      const verb = isRestored ? 'Restored' : 'Loaded';
+      const timePart = state.lastImportedAt ? ` · Last imported: ${state.lastImportedAt}` : '';
+      els.fileMeta.textContent = `${verb} ${rowCount} rows from ${sourceLabel}${timePart}`;
+      els.fileMeta.classList.remove('hidden');
+    }
+
+    function persistDatasetState(sourceLabel = 'Saved CSV') {
+      try {
+        const payload = {
+          sourceLabel,
+          lastImportedAt: state.lastImportedAt,
+          headers: state.headers,
+          rows: state.rows,
+          originalRows: state.originalRows,
+          agentCol: state.agentCol,
+          agreementCol: state.agreementCol,
+          storeCol: state.storeCol,
+          orderCol: state.orderCol,
+          search: state.search,
+          needsTradeOnly: state.needsTradeOnly,
+          sortKey: state.sortKey,
+          sortDir: state.sortDir,
+          ticketPage: state.ticketPage,
+          activeTab: state.activeTab,
+        };
+        localStorage.setItem(DATASET_STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {
+        // Ignore storage quota issues
+      }
+    }
+
+    function restorePersistedDatasetState() {
+      try {
+        const raw = localStorage.getItem(DATASET_STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.rows) || !Array.isArray(parsed.headers) || parsed.rows.length === 0) {
+          return false;
+        }
+        state.headers = parsed.headers;
+        state.rows = parsed.rows;
+        state.originalRows = Array.isArray(parsed.originalRows) && parsed.originalRows.length
+          ? parsed.originalRows
+          : parsed.rows.map((r) => ({ ...r }));
+        state.agentCol = parsed.agentCol || '';
+        state.agreementCol = parsed.agreementCol || '';
+        state.storeCol = parsed.storeCol || '';
+        state.orderCol = parsed.orderCol || '';
+        state.search = parsed.search || '';
+        state.needsTradeOnly = Boolean(parsed.needsTradeOnly);
+        state.sortKey = parsed.sortKey || '';
+        state.sortDir = parsed.sortDir === 'desc' ? 'desc' : 'asc';
+        state.ticketPage = Math.max(1, parseInt(parsed.ticketPage || '1', 10) || 1);
+        state.activeTab = parsed.activeTab === 'logs' ? 'logs' : 'matrix';
+        state.lastImportedAt = parsed.lastImportedAt || '';
+
+        populateColumnSelects();
+        if (els.searchInput) els.searchInput.value = state.search;
+        if (els.needsTradeOnlyCheckbox) els.needsTradeOnlyCheckbox.checked = state.needsTradeOnly;
+        updateFileMeta(parsed.sourceLabel || 'Saved CSV', state.rows.length, true);
+        setActiveTab(state.activeTab);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function persistViewState() {
+      try {
+        localStorage.setItem(
+          VIEW_STATE_STORAGE_KEY,
+          JSON.stringify({
+            mode: viewState.mode,
+            loggedInAgent: viewState.loggedInAgent,
+          })
+        );
+      } catch (_) {
+        // Ignore storage quota issues
+      }
+    }
+
+    function restoreViewState() {
+      try {
+        const raw = localStorage.getItem(VIEW_STATE_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.mode === 'admin' || parsed.mode === 'agent')) {
+          viewState.mode = parsed.mode;
+        }
+        if (parsed && parsed.loggedInAgent && parsed.loggedInAgent.username && parsed.loggedInAgent.agentName) {
+          viewState.loggedInAgent = parsed.loggedInAgent;
+        }
+      } catch (_) {
+        // Ignore storage errors
       }
     }
 
@@ -1325,11 +1337,39 @@
 
       state.lastSheet2Rows = filtered;
 
-      if (filtered.length === 0) {
+      const pageSize = 20;
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      state.ticketPage = Math.min(Math.max(1, state.ticketPage || 1), totalPages);
+      const startIdx = (state.ticketPage - 1) * pageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+      if (els.ticketPageSummary) {
+        if (totalItems === 0) {
+          els.ticketPageSummary.textContent = 'Showing 0–0 of 0 tickets';
+        } else {
+          els.ticketPageSummary.textContent = `Showing ${startIdx + 1}–${Math.min(startIdx + pageSize, totalItems)} of ${totalItems} tickets (20 per page)`;
+        }
+      }
+      if (els.ticketPageIndicator) {
+        els.ticketPageIndicator.textContent = `Page ${state.ticketPage} of ${totalPages}`;
+      }
+      if (els.ticketPrevPageBtn) {
+        els.ticketPrevPageBtn.disabled = state.ticketPage <= 1 || totalItems === 0;
+      }
+      if (els.ticketNextPageBtn) {
+        els.ticketNextPageBtn.disabled = state.ticketPage >= totalPages || totalItems === 0;
+      }
+      if (els.ticketJumpInput) {
+        els.ticketJumpInput.max = String(totalPages);
+        els.ticketJumpInput.value = String(state.ticketPage);
+      }
+
+      if (pageRows.length === 0) {
         els.leftoversTableBody.innerHTML =
           '<tr><td colspan="7" class="py-10 text-center text-slate-500">No matching Agent + Agreement rows found.</td></tr>';
       } else {
-        els.leftoversTableBody.innerHTML = filtered
+        els.leftoversTableBody.innerHTML = pageRows
           .map((row) => {
             const badgeClass = row.isMultipleOf9
               ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
@@ -1350,8 +1390,8 @@
                 <td class="py-3 px-4 text-slate-700">${escapeHtml(row.agreement)}</td>
                 <td class="py-3 px-4 text-right ${countClass}">${row.count.toLocaleString()}</td>
                 <td class="py-3 px-4 text-right text-slate-600">${row.ordersToNext9}</td>
-                <td class="py-3 px-4">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeClass}">
+                <td class="py-3 px-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 ${badgeClass}">
                     ${escapeHtml(row.status)}
                   </span>
                 </td>
@@ -1392,19 +1432,9 @@
     }
 
     function applyViewMode() {
-      if (!viewState.authenticated) {
-        els.portalLoginScreen?.classList.remove('hidden');
-        els.appShell?.classList.add('hidden');
-        return;
-      }
-
-      els.portalLoginScreen?.classList.add('hidden');
-      els.appShell?.classList.remove('hidden');
-
       const isAgentMode = viewState.mode === 'agent';
 
       if (els.viewAdminBtn) {
-        els.viewAdminBtn.classList.toggle('hidden', viewState.role !== 'admin');
         els.viewAdminBtn.className = !isAgentMode
           ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer'
           : 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
@@ -1416,7 +1446,7 @@
       }
 
       if (els.adminWorkspace) {
-        els.adminWorkspace.classList.toggle('hidden', isAgentMode || viewState.role !== 'admin');
+        els.adminWorkspace.classList.toggle('hidden', isAgentMode);
       }
 
       if (!isAgentMode) {
@@ -1431,34 +1461,6 @@
       if (isLoggedIn) {
         renderAgentView(computeAggregation());
       }
-    }
-
-    function setLoginRole(role) {
-      viewState.loginRole = role === 'admin' ? 'admin' : 'agent';
-      const isAdmin = viewState.loginRole === 'admin';
-
-      if (els.loginRoleAgentBtn) {
-        els.loginRoleAgentBtn.setAttribute('aria-selected', String(!isAdmin));
-        els.loginRoleAgentBtn.className = !isAdmin
-          ? 'py-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer'
-          : 'py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
-      }
-      if (els.loginRoleAdminBtn) {
-        els.loginRoleAdminBtn.setAttribute('aria-selected', String(isAdmin));
-        els.loginRoleAdminBtn.className = isAdmin
-          ? 'py-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer'
-          : 'py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
-      }
-
-      if (els.portalUsernameInput) {
-        els.portalUsernameInput.placeholder = isAdmin ? 'shem.justiniani' : 'agent1';
-      }
-      if (els.portalLoginHint) {
-        els.portalLoginHint.innerHTML = isAdmin
-          ? 'Admin: <span class="font-mono text-slate-700">shem.justiniani</span> / <span class="font-mono text-slate-700">321</span> (backup: <span class="font-mono text-slate-700">admin12</span>)'
-          : 'Agent demo: <span class="font-mono text-slate-700">agent1</span> / <span class="font-mono text-slate-700">123</span>';
-      }
-      els.portalLoginError?.classList.add('hidden');
     }
 
     function renderAgentView(agg) {
@@ -1596,7 +1598,9 @@
     function persistTradeHistory() {
       try {
         localStorage.setItem(TRADE_STORAGE_KEY, JSON.stringify(state.tradeHistory));
-      } catch (_) {}
+      } catch (_) {
+        // Ignore storage quota issues
+      }
     }
 
     function loadPersistedTradeHistory() {
@@ -1614,7 +1618,9 @@
     function persistAgentCredentials() {
       try {
         localStorage.setItem(CREDENTIALS_STORAGE_KEY, JSON.stringify(AGENT_CREDENTIALS));
-      } catch (_) {}
+      } catch (_) {
+        // Ignore storage quota issues
+      }
     }
 
     function loadPersistedAgentCredentials() {
@@ -1667,19 +1673,18 @@
         const passCol = passIdx !== -1 ? headers[passIdx] : headers[1];
         const agentCol = agentIdx !== -1 ? headers[agentIdx] : headers[2];
 
-        if (!userCol || !agentCol) {
-          throw new Error('Credentials CSV must include username/agentName columns.');
+        if (!userCol || !passCol) {
+          throw new Error('Credentials CSV must include username and password columns.');
         }
 
         const nextCreds = {};
         let importedCount = 0;
 
         for (const rec of records) {
-          const agentName = String((agentCol ? rec[agentCol] : '') ?? '').trim();
-          const rawUser = String(rec[userCol] ?? '').trim().toLowerCase();
-          const username = rawUser || agentName.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '');
-          const password = passCol ? String(rec[passCol] ?? '').trim() || '123' : '123';
-          if (!username || !agentName) continue;
+          const username = String(rec[userCol] ?? '').trim().toLowerCase();
+          const password = String(rec[passCol] ?? '').trim();
+          const agentName = String((agentCol ? rec[agentCol] : '') ?? '').trim() || username;
+          if (!username || !password) continue;
           nextCreds[username] = { password, agentName };
           importedCount++;
         }
@@ -1809,19 +1814,45 @@
           ? receivedIds.map((id) => `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono bg-white border border-blue-200 text-blue-800">${escapeHtml(id)}</span>`).join('')
           : '<span class="text-xs text-slate-400">None</span>';
 
-        const sourcePostTradeQty = typeof entry.sourcePostTradeQty === 'number' ? entry.sourcePostTradeQty.toLocaleString() : '—';
-        const sourcePreTradeQty = typeof entry.sourcePreTradeQty === 'number' ? entry.sourcePreTradeQty.toLocaleString() : '—';
-        const sourcePostTradeReturnQty = typeof entry.sourcePostTradeReturnQty === 'number' ? entry.sourcePostTradeReturnQty.toLocaleString() : '—';
-        const sourcePreTradeReturnQty = typeof entry.sourcePreTradeReturnQty === 'number' ? entry.sourcePreTradeReturnQty.toLocaleString() : '—';
-        const targetPostTradeQty = typeof entry.targetPostTradeQty === 'number' ? entry.targetPostTradeQty.toLocaleString() : '—';
-        const targetPreTradeQty = typeof entry.targetPreTradeQty === 'number' ? entry.targetPreTradeQty.toLocaleString() : '—';
-        const targetPostTradeSentQty = typeof entry.targetPostTradeSentQty === 'number' ? entry.targetPostTradeSentQty.toLocaleString() : '—';
-        const targetPreTradeSentQty = typeof entry.targetPreTradeSentQty === 'number' ? entry.targetPreTradeSentQty.toLocaleString() : '—';
+        const sourcePostTradeQty =
+          typeof entry.sourcePostTradeQty === 'number'
+            ? entry.sourcePostTradeQty.toLocaleString()
+            : '—';
+        const sourcePreTradeQty =
+          typeof entry.sourcePreTradeQty === 'number'
+            ? entry.sourcePreTradeQty.toLocaleString()
+            : '—';
+        const sourcePostTradeReturnQty =
+          typeof entry.sourcePostTradeReturnQty === 'number'
+            ? entry.sourcePostTradeReturnQty.toLocaleString()
+            : '—';
+        const sourcePreTradeReturnQty =
+          typeof entry.sourcePreTradeReturnQty === 'number'
+            ? entry.sourcePreTradeReturnQty.toLocaleString()
+            : '—';
+        const targetPostTradeQty =
+          typeof entry.targetPostTradeQty === 'number'
+            ? entry.targetPostTradeQty.toLocaleString()
+            : '—';
+        const targetPreTradeQty =
+          typeof entry.targetPreTradeQty === 'number'
+            ? entry.targetPreTradeQty.toLocaleString()
+            : '—';
+        const targetPostTradeSentQty =
+          typeof entry.targetPostTradeSentQty === 'number'
+            ? entry.targetPostTradeSentQty.toLocaleString()
+            : '—';
+        const targetPreTradeSentQty =
+          typeof entry.targetPreTradeSentQty === 'number'
+            ? entry.targetPreTradeSentQty.toLocaleString()
+            : '—';
 
         els.tradeResultDetails.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
-              <h3 class="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-2">Sender</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-2">
+                Sender
+              </h3>
               <div class="space-y-2.5">
                 <div class="flex flex-col gap-0.5">
                   <span class="text-[11px] font-medium text-slate-500">Source Agent</span>
@@ -1837,11 +1868,11 @@
                 </div>
                 <div class="bg-white border border-slate-200/90 rounded-lg px-3 py-2 space-y-1.5">
                   <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="text-slate-600 truncate">${escapeHtml(entry.agreement)}</span>
+                    <span class="text-slate-600 truncate" title="${escapeHtml(entry.agreement)}">${escapeHtml(entry.agreement)}</span>
                     <span class="font-semibold text-slate-900 tabular-nums shrink-0">${sourcePreTradeQty} → ${sourcePostTradeQty}</span>
                   </div>
                   <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="text-slate-600 truncate">${escapeHtml(entry.returnAgreement)}</span>
+                    <span class="text-slate-600 truncate" title="${escapeHtml(entry.returnAgreement)}">${escapeHtml(entry.returnAgreement)}</span>
                     <span class="font-semibold text-blue-700 tabular-nums shrink-0">${sourcePreTradeReturnQty} → ${sourcePostTradeReturnQty}</span>
                   </div>
                 </div>
@@ -1853,7 +1884,9 @@
             </div>
 
             <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-3 text-sm">
-              <h3 class="text-xs font-bold uppercase tracking-wide text-blue-900 border-b border-blue-200 pb-2">Recipient</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-blue-900 border-b border-blue-200 pb-2">
+                Recipient
+              </h3>
               <div class="space-y-2.5">
                 <div class="flex flex-col gap-0.5">
                   <span class="text-[11px] font-medium text-blue-800/80">Target Agent</span>
@@ -1869,11 +1902,11 @@
                 </div>
                 <div class="bg-white border border-blue-200/90 rounded-lg px-3 py-2 space-y-1.5">
                   <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="text-slate-600 truncate">${escapeHtml(entry.returnAgreement)}</span>
+                    <span class="text-slate-600 truncate" title="${escapeHtml(entry.returnAgreement)}">${escapeHtml(entry.returnAgreement)}</span>
                     <span class="font-semibold text-blue-900 tabular-nums shrink-0">${targetPreTradeQty} → ${targetPostTradeQty}</span>
                   </div>
                   <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="text-slate-600 truncate">${escapeHtml(entry.agreement)}</span>
+                    <span class="text-slate-600 truncate" title="${escapeHtml(entry.agreement)}">${escapeHtml(entry.agreement)}</span>
                     <span class="font-semibold text-emerald-700 tabular-nums shrink-0">${targetPreTradeSentQty} → ${targetPostTradeSentQty}</span>
                   </div>
                 </div>
@@ -1890,7 +1923,9 @@
           </div>
         `;
       }
-      els.tradeResultModal?.classList.remove('hidden');
+      if (els.tradeResultModal) {
+        els.tradeResultModal.classList.remove('hidden');
+      }
     }
 
     function closeTradeResultModal() {
@@ -1902,7 +1937,9 @@
           persistTradeHistory();
         }
       }
-      els.tradeResultModal?.classList.add('hidden');
+      if (els.tradeResultModal) {
+        els.tradeResultModal.classList.add('hidden');
+      }
     }
 
     function refreshTradeModalLists(existingAgg = null) {
@@ -1974,7 +2011,9 @@
       els.tradeModalError.classList.add('hidden');
       els.tradeTargetAgent.innerHTML =
         '<option value="">Select target agent...</option>' +
-        targets.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+        targets
+          .map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`)
+          .join('');
       if (hasPrevTarget) {
         els.tradeTargetAgent.value = prevTarget;
       }
@@ -2083,25 +2122,86 @@
       const retAg = els.swapReturnAgreement.value || '';
 
       els.tradeModalError.classList.add('hidden');
-      if (!ag || !tgtAgent || !retAg || retAg === ag) return;
+
+      if (!ag) {
+        els.tradeModalError.textContent = 'Please select an Agreement Name.';
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+
+      if (!tgtAgent) {
+        els.tradeModalError.textContent = 'Please select a Target Agent.';
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+
+      if (!retAg) {
+        els.tradeModalError.textContent = `${tgtAgent} has no shared return agreement with quantity >= 1.`;
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+
+      if (retAg === ag) {
+        els.tradeModalError.textContent = `Sender cannot receive the same agreement name ("${ag}") in a swap. Choose a different return agreement.`;
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+
+      const targetMap = agg.counts.get(tgtAgent) || new Map();
+      if ((targetMap.get(ag) || 0) <= 0) {
+        els.tradeModalError.textContent = `${tgtAgent} does not have any tickets for "${ag}".`;
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
 
       const srcRows = getRowsForAgentAgreement(srcAgent, ag).filter(
         (r) => !(isAllAgents && (r[state.agentCol] || '').trim() === tgtAgent)
       );
       const sendQty = Math.max(0, parseInt(els.sourceQtyInput.value || '0', 10) || 0);
+
+      if (sendQty <= 0) {
+        els.tradeModalError.textContent = 'Enter a quantity greater than 0 to send.';
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+      if (sendQty > srcRows.length) {
+        els.tradeModalError.textContent = `Cannot send ${sendQty}; only ${srcRows.length} available for "${ag}".`;
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+
       const tgtRows = getRowsForAgentAgreement(tgtAgent, retAg);
       const recvQty = Math.max(0, parseInt(els.swapQtyInput.value || '0', 10) || 0);
 
-      if (sendQty <= 0 || recvQty <= 0 || sendQty !== recvQty || sendQty > srcRows.length || recvQty > tgtRows.length) {
-        els.tradeModalError.textContent = 'Check quantities: must be positive, available, and equal for a 1:1 swap.';
+      if (recvQty <= 0) {
+        els.tradeModalError.textContent = 'Enter a return quantity greater than 0 for the 1:1 swap.';
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+      if (recvQty > tgtRows.length) {
+        els.tradeModalError.textContent = `${tgtAgent} only has ${tgtRows.length} ticket(s) in "${retAg}".`;
+        els.tradeModalError.classList.remove('hidden');
+        return;
+      }
+
+      if (sendQty !== recvQty) {
+        els.tradeModalError.textContent = `1:1 swap mismatch: sending ${sendQty} ticket(s), but receiving ${recvQty}. Both sides must match.`;
         els.tradeModalError.classList.remove('hidden');
         return;
       }
 
       const rowsToSend = srcRows.slice(0, sendQty);
       const rowsToReturn = tgtRows.slice(0, recvQty);
-      const ticketIdCol = state.orderCol || state.headers.find((h) => /ticket\s*id|order\s*id|id/i.test(h)) || '';
-      const extractTicketIds = (rows) => rows.map((r) => (ticketIdCol ? String(r[ticketIdCol] ?? '').trim() : '') || `#${r.__rowId}`);
+
+      const ticketIdCol =
+        state.orderCol ||
+        state.headers.find((h) => /ticket\s*id|order\s*id|id/i.test(h)) ||
+        '';
+      const extractTicketIds = (rows) =>
+        rows.map((r) => {
+          const val = ticketIdCol ? String(r[ticketIdCol] ?? '').trim() : '';
+          return val || `#${r.__rowId}`;
+        });
       const sentTicketIds = extractTicketIds(rowsToSend);
       const receivedTicketIds = extractTicketIds(rowsToReturn);
 
@@ -2110,22 +2210,37 @@
         historySnapshot: state.tradeHistory.slice(),
       });
 
-      const originalSourceByRowId = new Map(rowsToSend.map((r) => [r.__rowId, (r[state.agentCol] || '').trim()]));
-      const sourcePreTradeQty = isAllAgents ? agg.agents.reduce((s, a) => s + (agg.counts.get(a)?.get(ag) || 0), 0) : agg.counts.get(srcAgent)?.get(ag) || 0;
-      const sourcePreTradeReturnQty = isAllAgents ? agg.agents.reduce((s, a) => s + (agg.counts.get(a)?.get(retAg) || 0), 0) : agg.counts.get(srcAgent)?.get(retAg) || 0;
+      const originalSourceByRowId = new Map(
+        rowsToSend.map((r) => [r.__rowId, (r[state.agentCol] || '').trim()])
+      );
+
+      const sourcePreTradeQty = isAllAgents
+        ? agg.agents.reduce((sum, a) => sum + (agg.counts.get(a)?.get(ag) || 0), 0)
+        : agg.counts.get(srcAgent)?.get(ag) || 0;
+      const sourcePreTradeReturnQty = isAllAgents
+        ? agg.agents.reduce((sum, a) => sum + (agg.counts.get(a)?.get(retAg) || 0), 0)
+        : agg.counts.get(srcAgent)?.get(retAg) || 0;
       const targetPreTradeQty = agg.counts.get(tgtAgent)?.get(retAg) || 0;
       const targetPreTradeSentQty = agg.counts.get(tgtAgent)?.get(ag) || 0;
 
-      rowsToSend.forEach((r) => { r[state.agentCol] = tgtAgent; });
+      rowsToSend.forEach((r) => {
+        r[state.agentCol] = tgtAgent;
+      });
       rowsToReturn.forEach((r) => {
-        const returnTo = isAllAgents ? originalSourceByRowId.get(rowsToSend[0]?.__rowId) || tgtAgent : srcAgent;
+        const returnTo = isAllAgents
+          ? originalSourceByRowId.get(rowsToSend[0]?.__rowId) || tgtAgent
+          : srcAgent;
         r[state.agentCol] = returnTo;
       });
 
       const sourceLabel = isAllAgents ? 'All Agents' : srcAgent;
       const postTradeAgg = computeAggregation();
-      const sourcePostTradeQty = isAllAgents ? postTradeAgg.agents.reduce((s, a) => s + (postTradeAgg.counts.get(a)?.get(ag) || 0), 0) : postTradeAgg.counts.get(srcAgent)?.get(ag) || 0;
-      const sourcePostTradeReturnQty = isAllAgents ? postTradeAgg.agents.reduce((s, a) => s + (postTradeAgg.counts.get(a)?.get(retAg) || 0), 0) : postTradeAgg.counts.get(srcAgent)?.get(retAg) || 0;
+      const sourcePostTradeQty = isAllAgents
+        ? postTradeAgg.agents.reduce((sum, a) => sum + (postTradeAgg.counts.get(a)?.get(ag) || 0), 0)
+        : postTradeAgg.counts.get(srcAgent)?.get(ag) || 0;
+      const sourcePostTradeReturnQty = isAllAgents
+        ? postTradeAgg.agents.reduce((sum, a) => sum + (postTradeAgg.counts.get(a)?.get(retAg) || 0), 0)
+        : postTradeAgg.counts.get(srcAgent)?.get(retAg) || 0;
       const targetPostTradeQty = postTradeAgg.counts.get(tgtAgent)?.get(retAg) || 0;
       const targetPostTradeSentQty = postTradeAgg.counts.get(tgtAgent)?.get(ag) || 0;
 
@@ -2154,8 +2269,12 @@
 
       state.tradeHistory.push(entry);
       persistTradeHistory();
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
       closeTradeModal();
-      showMessage(`Traded ${entry.sentCount} (${ag}) from ${sourceLabel} ↔ ${entry.receivedCount} (${retAg}) from ${tgtAgent}.`, 'success');
+      showMessage(
+        `Traded ${entry.sentCount} (${ag}) from ${sourceLabel} ↔ ${entry.receivedCount} (${retAg}) from ${tgtAgent}.`,
+        'success'
+      );
       renderAll();
       openTradeResultModal(entry);
     }
@@ -2166,12 +2285,31 @@
       state.rows = snap.rowsSnapshot;
       state.tradeHistory = snap.historySnapshot;
       persistTradeHistory();
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
       showMessage('Undid last trade.', 'info');
       renderAll();
     }
 
+    function closeTradeResultModal() {
+      const remarksText = (els.tradeResultRemarks?.value || '').trim();
+      if (remarksText && state.tradeHistory.length > 0) {
+        const lastEntry = state.tradeHistory[state.tradeHistory.length - 1];
+        if (lastEntry.remarks !== remarksText) {
+          lastEntry.remarks = remarksText;
+          persistTradeHistory();
+        }
+      }
+      if (els.tradeResultModal) {
+        els.tradeResultModal.classList.add('hidden');
+      }
+      renderTradeLogs();
+    }
+
     function exportUpdatedCSV() {
-      if (!state.rows.length || !state.headers.length) return;
+      if (!state.rows.length || !state.headers.length) {
+        showMessage('No CSV rows available to export.', 'error');
+        return;
+      }
       const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const lines = [
         state.headers.map(csvEscape).join(','),
@@ -2192,23 +2330,67 @@
     function setActiveTab(tab) {
       state.activeTab = tab;
       const isMatrix = tab === 'matrix';
-      els.panelLeftovers?.classList.toggle('hidden', !isMatrix);
-      els.panelTradeLogs?.classList.toggle('hidden', isMatrix);
-      if (!isMatrix) renderTradeLogs();
+
+      if (els.panelLeftovers) {
+        els.panelLeftovers.classList.toggle('hidden', !isMatrix);
+      }
+      if (els.panelTradeLogs) {
+        els.panelTradeLogs.classList.toggle('hidden', isMatrix);
+      }
+
+      if (els.tabMatrix) {
+        els.tabMatrix.setAttribute('aria-selected', String(isMatrix));
+        els.tabMatrix.className = isMatrix
+          ? 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-blue-600 text-blue-600 bg-blue-50/50 transition cursor-pointer'
+          : 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      }
+
+      if (els.tabLeftovers) {
+        els.tabLeftovers.setAttribute('aria-selected', String(!isMatrix));
+        els.tabLeftovers.className = !isMatrix
+          ? 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-blue-600 text-blue-600 bg-blue-50/50 transition cursor-pointer'
+          : 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      }
+
+      if (!isMatrix) {
+        renderTradeLogs();
+      }
     }
 
     function exportSheet2CSV() {
-      if (!state.lastSheet2Rows.length) return;
-      const headers = ['Agent Name', 'Agent Total Tickets', 'Agreement Name', 'Order Count', 'Orders to Next 9', 'Status', 'Store Name'];
+      if (!state.lastSheet2Rows.length) {
+        showMessage('No rows in Sheet 2 to export.', 'error');
+        return;
+      }
+
+      const headers = [
+        'Agent Name',
+        'Agent Total Tickets',
+        'Agreement Name',
+        'Order Count',
+        'Orders to Next 9',
+        'Status',
+        'Store Name',
+      ];
+
       const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const lines = [
         headers.map(csvEscape).join(','),
         ...state.lastSheet2Rows.map((r) =>
-          [r.agent, r.agentTotal, r.agreementLabel || r.agreement, r.count, r.ordersToNext9, r.status, r.suggestion]
+          [
+            r.agent,
+            r.agentTotal,
+            r.agreementLabel || r.agreement,
+            r.count,
+            r.ordersToNext9,
+            r.status,
+            r.suggestion,
+          ]
             .map(csvEscape)
             .join(',')
         ),
       ];
+
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2221,67 +2403,25 @@
       showMessage('Exported Sheet 2 CSV (zendesk-leftovers-and-trades.csv).', 'success');
     }
 
-    els.loginRoleAgentBtn?.addEventListener('click', () => setLoginRole('agent'));
-    els.loginRoleAdminBtn?.addEventListener('click', () => setLoginRole('admin'));
-
-    els.portalLoginForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const username = (els.portalUsernameInput?.value || '').trim().toLowerCase();
-      const password = els.portalPasswordInput?.value || '';
-
-      if (viewState.loginRole === 'admin') {
-        const adminRec = ADMIN_CREDENTIALS[username];
-        if (!adminRec || adminRec.password !== password) {
-          if (els.portalLoginError) {
-            els.portalLoginError.textContent = 'Invalid admin credentials. Try shem.justiniani / 321.';
-            els.portalLoginError.classList.remove('hidden');
-          }
-          return;
-        }
-        viewState.authenticated = true;
-        viewState.role = 'admin';
-        viewState.mode = 'admin';
-        viewState.loggedInAgent = null;
-        if (els.portalPasswordInput) els.portalPasswordInput.value = '';
-        showMessage(`Signed in to Admin Page (${adminRec.label}).`, 'success');
-        applyViewMode();
-        return;
+    // Event listeners
+    els.toggleAgentTotalsBtn?.addEventListener('click', () => {
+      const expanded = els.toggleAgentTotalsBtn.getAttribute('aria-expanded') === 'true';
+      els.toggleAgentTotalsBtn.setAttribute('aria-expanded', String(!expanded));
+      els.agentTotalsContent?.classList.toggle('hidden', expanded);
+      if (els.agentTotalsChevron) {
+        els.agentTotalsChevron.style.transform = expanded ? '' : 'rotate(90deg)';
       }
-
-      const agentRec = AGENT_CREDENTIALS[username];
-      if (!agentRec || agentRec.password !== password) {
-        if (els.portalLoginError) {
-          els.portalLoginError.textContent = 'Invalid agent credentials. Try agent1 / 123.';
-          els.portalLoginError.classList.remove('hidden');
-        }
-        return;
-      }
-
-      viewState.authenticated = true;
-      viewState.role = 'agent';
-      viewState.mode = 'agent';
-      viewState.loggedInAgent = { username, agentName: agentRec.agentName };
-      if (els.portalPasswordInput) els.portalPasswordInput.value = '';
-      showMessage(`Signed in as ${agentRec.agentName} (${username}).`, 'success');
-      applyViewMode();
-    });
-
-    els.portalSignOutBtn?.addEventListener('click', () => {
-      viewState.authenticated = false;
-      viewState.loggedInAgent = null;
-      if (els.portalPasswordInput) els.portalPasswordInput.value = '';
-      setLoginRole('agent');
-      applyViewMode();
     });
 
     els.viewAdminBtn?.addEventListener('click', () => {
-      if (viewState.role !== 'admin') return;
       viewState.mode = 'admin';
+      persistViewState();
       applyViewMode();
     });
 
     els.viewAgentBtn?.addEventListener('click', () => {
       viewState.mode = 'agent';
+      persistViewState();
       applyViewMode();
     });
 
@@ -2290,6 +2430,7 @@
       const username = (els.agentUsernameInput?.value || '').trim().toLowerCase();
       const password = els.agentPasswordInput?.value || '';
       const record = AGENT_CREDENTIALS[username];
+
       if (!record || record.password !== password) {
         if (els.agentLoginError) {
           els.agentLoginError.textContent = 'Invalid username or password. Try agent1 / 123.';
@@ -2297,8 +2438,10 @@
         }
         return;
       }
+
       els.agentLoginError?.classList.add('hidden');
       viewState.loggedInAgent = { username, agentName: record.agentName };
+      persistViewState();
       if (els.agentPasswordInput) els.agentPasswordInput.value = '';
       showMessage(`Signed in as ${record.agentName} (${username}).`, 'success');
       applyViewMode();
@@ -2306,6 +2449,7 @@
 
     els.agentLogoutBtn?.addEventListener('click', () => {
       viewState.loggedInAgent = null;
+      persistViewState();
       if (els.agentUsernameInput) els.agentUsernameInput.value = '';
       if (els.agentPasswordInput) els.agentPasswordInput.value = '';
       showMessage('Signed out of Agent View.', 'info');
@@ -2317,72 +2461,311 @@
       openTradeModal({ sourceAgent: viewState.loggedInAgent.agentName });
     });
 
-    els.uploadCredentialsCsvBtn?.addEventListener('click', () => els.credentialsCsvInput?.click());
+    els.uploadCredentialsCsvBtn?.addEventListener('click', () => {
+      els.credentialsCsvInput?.click();
+    });
+
     els.credentialsCsvInput?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => importCredentialsCSV(String(ev.target?.result || ''), file.name);
+      reader.onerror = () => showMessage('Failed to read credentials CSV file.', 'error');
       reader.readAsText(file);
       e.target.value = '';
     });
+
     els.downloadCredentialsTemplateBtn?.addEventListener('click', downloadCredentialsTemplate);
+
     els.resetCredentialsBtn?.addEventListener('click', () => {
       AGENT_CREDENTIALS = { ...DEFAULT_AGENT_CREDENTIALS };
       persistAgentCredentials();
       renderCredentialsTable();
+      if (els.credentialsMeta) {
+        els.credentialsMeta.textContent = 'Reset to default credentials (agent1 / 123).';
+        els.credentialsMeta.classList.remove('hidden');
+      }
       showMessage('Reset agent credentials to default.', 'info');
     });
 
-    els.toggleAgentTotalsBtn?.addEventListener('click', () => {
-      const isExpanded = els.toggleAgentTotalsBtn.getAttribute('aria-expanded') === 'true';
-      els.toggleAgentTotalsBtn.setAttribute('aria-expanded', String(!isExpanded));
-      els.agentTotalsContent?.classList.toggle('hidden', isExpanded);
-      if (els.agentTotalsChevron) els.agentTotalsChevron.style.transform = isExpanded ? '' : 'rotate(90deg)';
-    });
+    els.loadSampleBtn?.addEventListener('click', () => loadCSVText(SAMPLE_CSV, 'Sample CSV'));
 
-    els.loadSampleBtn.addEventListener('click', () => loadCSVText(SAMPLE_CSV, 'Sample CSV'));
-    els.togglePasteBtn.addEventListener('click', () => els.pastePanel.classList.toggle('hidden'));
-    els.closePasteBtn.addEventListener('click', () => els.pastePanel.classList.add('hidden'));
-    els.parsePastedBtn.addEventListener('click', () => {
-      const text = els.csvTextarea.value.trim();
-      if (!text) return;
+    els.togglePasteBtn?.addEventListener('click', () => els.pastePanel?.classList.toggle('hidden'));
+    els.closePasteBtn?.addEventListener('click', () => els.pastePanel?.classList.add('hidden'));
+
+    els.parsePastedBtn?.addEventListener('click', () => {
+      const text = (els.csvTextarea?.value || '').trim();
+      if (!text) {
+        showMessage('Please paste CSV text before parsing.', 'error');
+        return;
+      }
       loadCSVText(text, 'Pasted CSV');
     });
-    els.clearDataBtn.addEventListener('click', () => {
+
+    els.clearDataBtn?.addEventListener('click', () => {
       state.headers = [];
       state.rows = [];
+      state.originalRows = [];
+      state.undoStack = [];
+      state.agentCol = '';
+      state.agreementCol = '';
+      state.orderCol = '';
+      state.lastSheet2Rows = [];
+      state.lastImportedAt = '';
+      state.ticketPage = 1;
+      try {
+        localStorage.removeItem(DATASET_STORAGE_KEY);
+      } catch (_) {
+        // Ignore storage errors
+      }
+      if (els.fileInput) els.fileInput.value = '';
+      if (els.csvTextarea) els.csvTextarea.value = '';
+      els.fileMeta?.classList.add('hidden');
+      if (els.agentColSelect) els.agentColSelect.innerHTML = '<option value="">Upload or load CSV first</option>';
+      if (els.agreementColSelect) els.agreementColSelect.innerHTML = '<option value="">Upload or load CSV first</option>';
+      if (els.orderColSelect) els.orderColSelect.innerHTML = '<option value="">Count rows (default)</option>';
+      hideMessage();
       renderAll();
     });
-    els.dropZone.addEventListener('click', () => els.fileInput.click());
-    els.fileInput.addEventListener('change', (e) => {
+
+    els.dropZone?.addEventListener('click', () => els.fileInput?.click());
+    els.fileInput?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => loadCSVText(String(ev.target?.result || ''), file.name);
+      reader.onerror = () => showMessage('Failed to read the selected file.', 'error');
       reader.readAsText(file);
     });
-    els.agentColSelect.addEventListener('change', (e) => { state.agentCol = e.target.value; renderAll(); });
-    els.agreementColSelect.addEventListener('change', (e) => { state.agreementCol = e.target.value; renderAll(); });
-    els.storeColSelect.addEventListener('change', (e) => { state.storeCol = e.target.value; renderAll(); });
-    els.orderColSelect.addEventListener('change', (e) => { state.orderCol = e.target.value; renderAll(); });
-    els.searchInput.addEventListener('input', (e) => { state.search = e.target.value; renderAll(); });
-    els.needsTradeOnlyCheckbox.addEventListener('change', (e) => { state.needsTradeOnly = e.target.checked; renderAll(); });
-    els.tabMatrix?.addEventListener('click', () => setActiveTab('matrix'));
-    els.tabLeftovers?.addEventListener('click', () => { renderTradeLogs(); setActiveTab('logs'); });
-    els.clearTradeLogsBtn?.addEventListener('click', () => { state.tradeHistory = []; persistTradeHistory(); renderTradeLogs(); });
-    els.exportSheet2Btn.addEventListener('click', exportSheet2CSV);
-    els.exportUpdatedCsvBtn.addEventListener('click', exportUpdatedCSV);
-    els.openTradeModalBtn?.addEventListener('click', () => openTradeModal());
-    els.closeTradeModalBtn?.addEventListener('click', closeTradeModal);
-    els.cancelTradeBtn?.addEventListener('click', closeTradeModal);
-    els.closeTradeResultModalBtn?.addEventListener('click', closeTradeResultModal);
-    els.undoTradeResultBtn?.addEventListener('click', () => { els.tradeResultModal?.classList.add('hidden'); undoLastTrade(); });
-    els.doneTradeResultBtn?.addEventListener('click', closeTradeResultModal);
-    els.executeTradeBtn?.addEventListener('click', executeTrade);
-    [els.tradeSourceAgent, els.tradeAgreement, els.tradeTargetAgent, els.swapReturnAgreement].forEach((sel) => {
-      sel?.addEventListener('change', () => refreshTradeModalLists());
+
+    ['dragenter', 'dragover'].forEach((evt) => {
+      els.dropZone?.addEventListener(evt, (e) => {
+        e.preventDefault();
+        els.dropZone?.classList.add('drop-active');
+      });
     });
+
+    ['dragleave', 'drop'].forEach((evt) => {
+      els.dropZone?.addEventListener(evt, (e) => {
+        e.preventDefault();
+        els.dropZone?.classList.remove('drop-active');
+      });
+    });
+
+    els.dropZone?.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => loadCSVText(String(ev.target?.result || ''), file.name);
+      reader.onerror = () => showMessage('Failed to read the dropped file.', 'error');
+      reader.readAsText(file);
+    });
+
+    els.agentColSelect?.addEventListener('change', (e) => {
+      state.agentCol = e.target.value;
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+      renderAll();
+    });
+    els.agreementColSelect?.addEventListener('change', (e) => {
+      state.agreementCol = e.target.value;
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+      renderAll();
+    });
+    els.storeColSelect?.addEventListener('change', (e) => {
+      state.storeCol = e.target.value;
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+      renderAll();
+    });
+    els.orderColSelect?.addEventListener('change', (e) => {
+      state.orderCol = e.target.value;
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+      renderAll();
+    });
+
+    els.searchInput?.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      state.ticketPage = 1;
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+      renderAll();
+    });
+
+    els.needsTradeOnlyCheckbox?.addEventListener('change', (e) => {
+      state.needsTradeOnly = e.target.checked;
+      state.ticketPage = 1;
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+      renderAll();
+    });
+
+    els.ticketPrevPageBtn?.addEventListener('click', () => {
+      if (state.ticketPage > 1) {
+        state.ticketPage -= 1;
+        persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+        renderAll();
+      }
+    });
+
+    els.ticketNextPageBtn?.addEventListener('click', () => {
+      const totalPages = Math.max(1, Math.ceil(state.lastSheet2Rows.length / 20));
+      if (state.ticketPage < totalPages) {
+        state.ticketPage += 1;
+        persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+        renderAll();
+      }
+    });
+
+    els.ticketJumpForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const totalPages = Math.max(1, Math.ceil(state.lastSheet2Rows.length / 20));
+      const targetPage = Math.min(Math.max(1, parseInt(els.ticketJumpInput?.value || '1', 10) || 1), totalPages);
+      state.ticketPage = targetPage;
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+      renderAll();
+    });
+
+    els.tabMatrix?.addEventListener('click', () => {
+      setActiveTab('matrix');
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+    });
+    els.tabLeftovers?.addEventListener('click', () => {
+      renderTradeLogs();
+      setActiveTab('logs');
+      persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+    });
+    els.agreementColSelect?.addEventListener('change', (e) => {
+      state.agreementCol = e.target.value;
+      renderAll();
+    });
+    els.storeColSelect?.addEventListener('change', (e) => {
+      state.storeCol = e.target.value;
+      renderAll();
+    });
+    els.orderColSelect?.addEventListener('change', (e) => {
+      state.orderCol = e.target.value;
+      renderAll();
+    });
+
+    els.searchInput?.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      state.ticketPage = 1;
+      renderAll();
+    });
+
+    els.needsTradeOnlyCheckbox?.addEventListener('change', (e) => {
+      state.needsTradeOnly = e.target.checked;
+      state.ticketPage = 1;
+      renderAll();
+    });
+
+    els.ticketPrevPageBtn?.addEventListener('click', () => {
+      if (state.ticketPage > 1) {
+        state.ticketPage -= 1;
+        renderAll();
+      }
+    });
+
+    els.ticketNextPageBtn?.addEventListener('click', () => {
+      const totalPages = Math.max(1, Math.ceil(state.lastSheet2Rows.length / 20));
+      if (state.ticketPage < totalPages) {
+        state.ticketPage += 1;
+        renderAll();
+      }
+    });
+
+    els.ticketJumpForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const totalPages = Math.max(1, Math.ceil(state.lastSheet2Rows.length / 20));
+      const targetPage = Math.min(Math.max(1, parseInt(els.ticketJumpInput?.value || '1', 10) || 1), totalPages);
+      state.ticketPage = targetPage;
+      renderAll();
+    });
+
+    els.needsTradeOnlyCheckbox?.addEventListener('change', (e) => {
+      state.needsTradeOnly = e.target.checked;
+      renderAll();
+    });
+
+    els.tabMatrix?.addEventListener('click', () => setActiveTab('matrix'));
+    els.tabLeftovers?.addEventListener('click', () => {
+      renderTradeLogs();
+      setActiveTab('logs');
+    });
+
+    els.clearTradeLogsBtn?.addEventListener('click', () => {
+      state.tradeHistory = [];
+      persistTradeHistory();
+      renderTradeLogs();
+      showMessage('Cleared trade logs.', 'info');
+    });
+
+    els.exportSheet2Btn?.addEventListener('click', exportSheet2CSV);
+    els.exportUpdatedCsvBtn?.addEventListener('click', exportUpdatedCSV);
+
+    document.querySelectorAll('.sort-header-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-sort-key');
+        if (!key) return;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === 'count' || key === 'ordersToNext9' ? 'desc' : 'asc';
+        }
+        state.ticketPage = 1;
+        persistDatasetState(els.fileMeta?.textContent || 'CSV data');
+        renderAll();
+      });
+    });
+
+    // Trade modal & history listeners
+    els.openTradeModalBtn?.addEventListener('click', () => openTradeModal());
+    els.closeTradeModalBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeTradeModal();
+    });
+    els.cancelTradeBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeTradeModal();
+    });
+    els.tradeModal?.addEventListener('click', (e) => {
+      if (e.target === els.tradeModal) closeTradeModal();
+    });
+
+    // Trade result modal listeners
+    els.closeTradeResultModalBtn?.addEventListener('click', closeTradeResultModal);
+    els.undoTradeResultBtn?.addEventListener('click', () => {
+      if (!state.undoStack.length) return;
+      if (els.tradeResultModal) {
+        els.tradeResultModal.classList.add('hidden');
+      }
+      undoLastTrade();
+    });
+    els.doneTradeResultBtn?.addEventListener('click', closeTradeResultModal);
+    els.tradeResultModal?.addEventListener('click', (e) => {
+      if (e.target === els.tradeResultModal) closeTradeResultModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (els.tradeResultModal && !els.tradeResultModal.classList.contains('hidden')) {
+          closeTradeResultModal();
+        } else if (els.tradeModal && !els.tradeModal.classList.contains('hidden')) {
+          closeTradeModal();
+        }
+      }
+    });
+
+    els.executeTradeBtn?.addEventListener('click', executeTrade);
+
+    [els.tradeSourceAgent, els.tradeAgreement, els.tradeTargetAgent, els.swapReturnAgreement].forEach((sel) => {
+      sel?.addEventListener('change', () => {
+        state.modalSelectedSourceIds.clear();
+        state.modalSelectedTargetIds.clear();
+        refreshTradeModalLists();
+      });
+    });
+
     [els.sourceQtyInput, els.swapQtyInput].forEach((input) => {
       input?.addEventListener('input', () => {
         const agg = computeAggregation();
@@ -2391,17 +2774,54 @@
         const ag = els.tradeAgreement.value;
         const tgtAgent = els.tradeTargetAgent.value;
         const retAg = els.swapReturnAgreement.value || '';
-        const srcRows = getRowsForAgentAgreement(srcAgent, ag).filter((r) => !(isAllAgents && (r[state.agentCol] || '').trim() === tgtAgent));
+
+        const srcRows = getRowsForAgentAgreement(srcAgent, ag).filter(
+          (r) => !(isAllAgents && (r[state.agentCol] || '').trim() === tgtAgent)
+        );
         const tgtRows = tgtAgent && retAg ? getRowsForAgentAgreement(tgtAgent, retAg) : [];
         updateSwapCountsMeta(srcRows, tgtRows);
       });
     });
 
+    els.sourceTicketSearch?.addEventListener('input', () => refreshTradeModalLists());
+
+    els.selectAllSourceBtn?.addEventListener('click', () => {
+      const srcRows = getRowsForAgentAgreement(els.tradeSourceAgent.value, els.tradeAgreement.value);
+      srcRows.forEach((r) => state.modalSelectedSourceIds.add(r.__rowId));
+      refreshTradeModalLists();
+    });
+
+    els.clearSourceBtn?.addEventListener('click', () => {
+      state.modalSelectedSourceIds.clear();
+      refreshTradeModalLists();
+    });
+
+    // Floating scroll-to-top visibility & smooth scroll
+    const updateScrollToTopVisibility = () => {
+      if (!els.scrollToTopBtn) return;
+      if (window.scrollY > 240) {
+        els.scrollToTopBtn.classList.remove('hidden');
+      } else {
+        els.scrollToTopBtn.classList.add('hidden');
+      }
+    };
+
+    window.addEventListener('scroll', updateScrollToTopVisibility, { passive: true });
+    els.scrollToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    updateScrollToTopVisibility();
+
+    // Load persisted history & sample on initial open
     loadPersistedAgentCredentials();
     renderCredentialsTable();
     loadPersistedTradeHistory();
-    loadCSVText(SAMPLE_CSV, 'Sample CSV');
-    setLoginRole('agent');
+    restoreViewState();
+    if (!restorePersistedDatasetState()) {
+      loadCSVText(SAMPLE_CSV, 'Sample CSV');
+    } else {
+      renderAll();
+    }
     applyViewMode();
   </script>
 </body>
