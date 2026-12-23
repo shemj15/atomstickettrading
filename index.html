@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -19,6 +20,18 @@
       },
     };
   </script>
+  <script>
+    // Apply saved or system theme before first paint to avoid flash
+    (function () {
+      try {
+        const saved = localStorage.getItem('zendesk_order_trading_theme_v1');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -27,15 +40,147 @@
       border-color: #2563eb !important;
       background-color: #eff6ff !important;
     }
+    html.dark .drop-active {
+      border-color: #60a5fa !important;
+      background-color: rgba(30, 58, 138, 0.35) !important;
+    }
+    /* Dark mode surface & text overrides for dynamic/utility-styled sections */
+    html.dark body {
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+    html.dark .bg-white {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #020617 !important;
+    }
+    html.dark .bg-slate-50\/70 {
+      background-color: rgba(15, 23, 42, 0.75) !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #334155 !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-300,
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+    html.dark .text-slate-900 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-800 {
+      color: #e2e8f0 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.dark input,
+    html.dark select,
+    html.dark textarea {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+    }
+    html.dark .border-emerald-200 {
+      border-color: rgba(52, 211, 153, 0.35) !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    html.dark .border-emerald-300 {
+      border-color: rgba(52, 211, 153, 0.45) !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+    }
+    html.dark .border-amber-200 {
+      border-color: rgba(251, 191, 36, 0.35) !important;
+    }
+    html.dark .text-amber-700,
+    html.dark .text-amber-800 {
+      color: #fcd34d !important;
+    }
+    html.dark .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.22) !important;
+    }
+    html.dark .border-amber-300 {
+      border-color: rgba(251, 191, 36, 0.45) !important;
+    }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/50,
+    html.dark .bg-blue-50\/60 {
+      background-color: rgba(37, 99, 235, 0.16) !important;
+    }
+    html.dark .bg-white\/90 {
+      background-color: rgba(15, 23, 42, 0.92) !important;
+    }
+    html.dark .border-blue-200,
+    html.dark .border-blue-200\/90,
+    html.dark .border-blue-300 {
+      border-color: rgba(96, 165, 250, 0.35) !important;
+    }
+    html.dark .border-blue-100 {
+      border-color: rgba(96, 165, 250, 0.22) !important;
+    }
+    html.dark .text-blue-700,
+    html.dark .text-blue-800,
+    html.dark .text-blue-800\/80,
+    html.dark .text-blue-900 {
+      color: #93c5fd !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+    }
+    html.dark .border-rose-200 {
+      border-color: rgba(251, 113, 133, 0.35) !important;
+    }
+    html.dark .text-rose-700,
+    html.dark .text-rose-800 {
+      color: #fda4af !important;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen">
+<body class="bg-slate-50 text-slate-900 min-h-screen transition-colors">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
     <!-- Header -->
-    <header class="py-2 text-center">
-      <h1 class="text-xl sm:text-2xl font-bold tracking-wider uppercase text-slate-900">
+    <header class="relative py-2 flex items-center justify-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wider uppercase text-slate-900 text-center">
         ATOMS TICKET TRADE
       </h1>
+      <button
+        id="darkModeToggleBtn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+        class="absolute right-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer"
+      >
+        <span id="darkModeIcon" aria-hidden="true">🌙</span>
+        <span id="darkModeLabel">Dark</span>
+      </button>
     </header>
 
     <!-- Toast / Message Banner -->
@@ -453,57 +598,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Admin: Agent Credentials CSV Upload -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Agent Credentials (CSV Upload)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">
-            Upload a CSV with <span class="font-mono">username,password,agentName</span> columns to grant Agent View access.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="credentialsCsvInput" type="file" accept=".csv,text/csv" class="hidden" />
-          <button
-            id="uploadCredentialsCsvBtn"
-            type="button"
-            class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
-          >
-            Upload Credentials CSV
-          </button>
-          <button
-            id="downloadCredentialsTemplateBtn"
-            type="button"
-            class="px-3.5 py-2 text-xs font-medium rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer"
-          >
-            Download Template
-          </button>
-          <button
-            id="resetCredentialsBtn"
-            type="button"
-            class="px-3.5 py-2 text-xs font-medium rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition cursor-pointer"
-          >
-            Reset Default
-          </button>
-        </div>
-      </div>
-
-      <p id="credentialsMeta" class="text-xs font-medium text-blue-700 hidden"></p>
-
-      <div class="overflow-x-auto border border-slate-200 rounded-xl">
-        <table class="min-w-full text-sm border-collapse">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700 text-left border-b border-slate-200">
-              <th class="py-2.5 px-4 font-semibold">Username</th>
-              <th class="py-2.5 px-4 font-semibold">Password</th>
-              <th class="py-2.5 px-4 font-semibold">Mapped Agent Name</th>
-            </tr>
-          </thead>
-          <tbody id="credentialsTableBody" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-    </section>
     </div>
   </div>
 
@@ -535,17 +629,7 @@
 
       <div id="tradeModalError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800"></div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div>
-          <label for="tradeSourceAgent" class="block text-xs font-semibold text-slate-700 mb-1">Source Agent</label>
-          <select id="tradeSourceAgent" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"></select>
-          <p id="tradeSourceAgentMeta" class="text-[11px] text-slate-500 mt-1"></p>
-        </div>
-        <div>
-          <label for="tradeAgreement" class="block text-xs font-semibold text-slate-700 mb-1">Agreement Name</label>
-          <select id="tradeAgreement" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"></select>
-          <p id="tradeAgreementMeta" class="text-[11px] mt-1"></p>
-        </div>
+      <div class="grid grid-cols-1 gap-3">
         <div>
           <label for="tradeTargetAgent" class="block text-xs font-semibold text-slate-700 mb-1">Target Agent</label>
           <select id="tradeTargetAgent" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"></select>
@@ -580,22 +664,26 @@
 
           <div id="sourceTicketList" class="max-h-40 overflow-y-auto divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white"></div>
 
-          <div id="sourceQtyFallback" class="hidden flex items-center gap-3">
-            <label for="sourceQtyInput" class="text-xs font-medium text-slate-700">Quantity to send:</label>
-            <input id="sourceQtyInput" type="number" min="1" value="1" class="w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+          <div id="sourceQtyFallback" class="hidden flex flex-col gap-2.5">
+            <div id="sourceOutputPreview" class="w-full text-left"></div>
+            <div class="flex items-center gap-3">
+              <label for="sourceQtyInput" class="text-xs font-medium text-slate-700">Quantity to send:</label>
+              <input id="sourceQtyInput" type="number" min="1" value="1" class="w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+            </div>
           </div>
         </div>
 
         <!-- Receive Tickets from Target Agent (always 1:1 swap) -->
         <div id="swapReturnSection" class="border border-blue-200 rounded-xl p-4 space-y-3 bg-blue-50/50">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-2.5">
             <div>
               <h3 id="targetPanelHeader" class="text-xs font-bold uppercase tracking-wide text-blue-900"></h3>
-              <p id="targetAvailableMeta" class="text-xs text-blue-700">1:1 swap required — must match sent ticket count.</p>
+              <p id="targetAvailableQtyMeta" class="text-xs font-medium text-blue-700 mt-0.5">Available Qty: 0</p>
+              <p id="targetAvailableMeta" class="text-xs text-blue-700 mt-1">1:1 swap required — must match sent ticket count.</p>
             </div>
-            <div class="w-full sm:w-56">
-              <label for="swapReturnAgreement" class="sr-only">Return Agreement Name</label>
-              <select id="swapReturnAgreement" class="w-full rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 text-xs"></select>
+            <div class="w-full">
+              <label for="swapReturnAgreement" class="block text-[11px] font-semibold text-blue-900 mb-1">Return Agreement Name</label>
+              <select id="swapReturnAgreement" class="w-full max-w-full truncate rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 text-xs"></select>
             </div>
           </div>
           <div id="swapQtyFallback" class="hidden flex items-center gap-3">
@@ -743,6 +831,7 @@
     const CREDENTIALS_STORAGE_KEY = 'zendesk_agent_credentials_v1';
     const DATASET_STORAGE_KEY = 'zendesk_order_trading_dataset_v1';
     const VIEW_STATE_STORAGE_KEY = 'zendesk_order_trading_view_state_v1';
+    const THEME_STORAGE_KEY = 'zendesk_order_trading_theme_v1';
     const DEFAULT_AGENT_CREDENTIALS = {
       agent1: { password: '123', agentName: 'Agent 1' },
     };
@@ -758,6 +847,9 @@
     // DOM references
     const els = {
       banner: document.getElementById('messageBanner'),
+      darkModeToggleBtn: document.getElementById('darkModeToggleBtn'),
+      darkModeIcon: document.getElementById('darkModeIcon'),
+      darkModeLabel: document.getElementById('darkModeLabel'),
       viewAdminBtn: document.getElementById('viewAdminBtn'),
       viewAgentBtn: document.getElementById('viewAgentBtn'),
       adminWorkspace: document.getElementById('adminWorkspace'),
@@ -844,6 +936,7 @@
       sourceTicketList: document.getElementById('sourceTicketList'),
       sourceQtyFallback: document.getElementById('sourceQtyFallback'),
       sourceQtyInput: document.getElementById('sourceQtyInput'),
+      sourceOutputPreview: document.getElementById('sourceOutputPreview'),
       swapReturnSection: document.getElementById('swapReturnSection'),
       swapReturnAgreement: document.getElementById('swapReturnAgreement'),
       swapQtyFallback: document.getElementById('swapQtyFallback'),
@@ -1753,37 +1846,16 @@
             ? prefill.sourceAgent
             : '__ALL__';
 
-      els.tradeSourceAgent.innerHTML =
-        '<option value="__ALL__">All Agents</option>' +
-        agg.agents
-          .map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`)
-          .join('');
-      els.tradeSourceAgent.value = sourceAgent;
+      state.modalSourceAgent = sourceAgent;
 
       const availableAgreements =
         sourceAgent === '__ALL__'
           ? agg.agreements
           : agg.agreements.filter((ag) => (agg.counts.get(sourceAgent)?.get(ag) || 0) > 0);
 
-      if (availableAgreements.length === 0) {
-        els.tradeAgreement.innerHTML = '<option value="">No agreements for this agent</option>';
-        els.tradeAgreement.disabled = true;
-        els.tradeAgreementMeta.innerHTML = '';
-      } else {
-        els.tradeAgreement.disabled = false;
-        els.tradeAgreement.innerHTML = availableAgreements
-          .map((ag) => {
-            const count =
-              sourceAgent === '__ALL__'
-                ? agg.agents.reduce((sum, a) => sum + (agg.counts.get(a)?.get(ag) || 0), 0)
-                : agg.counts.get(sourceAgent)?.get(ag) || 0;
-            return `<option value="${escapeHtml(ag)}">(${count.toLocaleString()}) ${escapeHtml(ag)}</option>`;
-          })
-          .join('');
-        els.tradeAgreement.value = availableAgreements.includes(prefill.agreement)
-          ? prefill.agreement
-          : availableAgreements[0];
-      }
+      state.modalAgreement = availableAgreements.includes(prefill.agreement)
+        ? prefill.agreement
+        : availableAgreements[0] || '';
 
       els.swapReturnAgreement.innerHTML = agg.agreements
         .map((ag) => `<option value="${escapeHtml(ag)}">${escapeHtml(ag)}</option>`)
@@ -1944,22 +2016,15 @@
 
     function refreshTradeModalLists(existingAgg = null) {
       const agg = existingAgg || computeAggregation();
-      const srcAgent = els.tradeSourceAgent.value;
+      const srcAgent = state.modalSourceAgent || '__ALL__';
       const isAllAgents = srcAgent === '__ALL__';
-
-      els.tradeSourceAgentMeta.textContent = isAllAgents
-        ? `Total: ${agg.totalOrders.toLocaleString()} tickets`
-        : `Total: ${(agg.agentTotals.get(srcAgent) || 0).toLocaleString()} tickets`;
 
       const availableAgreements = isAllAgents
         ? agg.agreements
         : agg.agreements.filter((ag) => (agg.counts.get(srcAgent)?.get(ag) || 0) > 0);
 
-      const prevAgreement = els.tradeAgreement.value;
       if (availableAgreements.length === 0) {
-        els.tradeAgreement.innerHTML = '<option value="">No agreements for this agent</option>';
-        els.tradeAgreement.disabled = true;
-        els.tradeAgreementMeta.innerHTML = '';
+        state.modalAgreement = '';
         els.tradeTargetAgent.innerHTML = '<option value="">No target agents available</option>';
         els.tradeTargetAgent.disabled = true;
         els.tradeTargetAgentMeta.textContent = '';
@@ -1970,24 +2035,11 @@
         return;
       }
 
-      els.tradeAgreement.disabled = false;
-      els.tradeAgreement.innerHTML = availableAgreements
-        .map((ag) => {
-          const count = isAllAgents
-            ? agg.agents.reduce((sum, a) => sum + (agg.counts.get(a)?.get(ag) || 0), 0)
-            : agg.counts.get(srcAgent)?.get(ag) || 0;
-          return `<option value="${escapeHtml(ag)}">(${count.toLocaleString()}) ${escapeHtml(ag)}</option>`;
-        })
-        .join('');
-      els.tradeAgreement.value = availableAgreements.includes(prevAgreement)
-        ? prevAgreement
-        : availableAgreements[0];
+      if (!availableAgreements.includes(state.modalAgreement)) {
+        state.modalAgreement = availableAgreements[0];
+      }
 
-      const ag = els.tradeAgreement.value;
-      const selectedAgCount = isAllAgents
-        ? agg.agents.reduce((sum, a) => sum + (agg.counts.get(a)?.get(ag) || 0), 0)
-        : agg.counts.get(srcAgent)?.get(ag) || 0;
-      els.tradeAgreementMeta.innerHTML = `<span class="text-emerald-600 font-semibold">Qty: ${selectedAgCount.toLocaleString()}</span>`;
+      const ag = state.modalAgreement;
 
       const targets = agg.agents.filter(
         (a) => (isAllAgents || a !== srcAgent) && (agg.counts.get(a)?.get(ag) || 0) > 0
@@ -2099,25 +2151,170 @@
       updateSwapCountsMeta(srcRows, tgtRows);
     }
 
+    function renderSwapOutputCard({
+      title,
+      agentLabel,
+      sentAgreement,
+      sentQty,
+      recvAgreement,
+      recvQty,
+      sentBefore,
+      sentAfter,
+      recvBefore,
+      recvAfter,
+      accent = 'slate',
+    }) {
+      const isBlue = accent === 'blue';
+      const cardClass = isBlue
+        ? 'bg-white/90 border border-blue-200 rounded-lg px-3 py-2 space-y-1.5 text-xs'
+        : 'bg-white border border-slate-200 rounded-lg px-3 py-2 space-y-1.5 text-xs';
+      const labelClass = isBlue ? 'text-blue-800/80' : 'text-slate-500';
+      const sentClass = isBlue ? 'text-blue-900' : 'text-slate-900';
+      const recvClass = isBlue ? 'text-emerald-700' : 'text-blue-700';
+
+      return `
+        <div class="${cardClass}">
+          <div class="flex items-center justify-between gap-2 border-b ${isBlue ? 'border-blue-100' : 'border-slate-100'} pb-1">
+            <span class="font-bold uppercase tracking-wide ${isBlue ? 'text-blue-900' : 'text-slate-700'}">${escapeHtml(title)}</span>
+            <span class="font-semibold text-slate-800 truncate">${escapeHtml(agentLabel)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="${labelClass} truncate" title="${escapeHtml(sentAgreement)}">Out: ${escapeHtml(sentAgreement)} (-${sentQty.toLocaleString()})</span>
+            <span class="font-semibold ${sentClass} tabular-nums shrink-0">${sentBefore.toLocaleString()} → ${sentAfter.toLocaleString()}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="${labelClass} truncate" title="${escapeHtml(recvAgreement)}">In: ${escapeHtml(recvAgreement)} (+${recvQty.toLocaleString()})</span>
+            <span class="font-semibold ${recvClass} tabular-nums shrink-0">${recvBefore.toLocaleString()} → ${recvAfter.toLocaleString()}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function updateSwapCountsMeta(srcRows, tgtRows) {
       const sentCount = Math.max(0, parseInt(els.sourceQtyInput.value || '0', 10) || 0);
       const recvCount = Math.max(0, parseInt(els.swapQtyInput.value || '0', 10) || 0);
 
       els.sourceAvailableMeta.textContent = `Available Qty: ${srcRows.length.toLocaleString()}`;
-      if (sentCount > 0 && recvCount > 0 && sentCount !== recvCount) {
-        els.targetAvailableMeta.textContent = `1:1 swap mismatch: sending ${sentCount}, receiving ${recvCount}`;
-        els.targetAvailableMeta.className = 'text-xs font-semibold text-rose-700';
-      } else {
-        els.targetAvailableMeta.textContent = `1:1 swap required — sending ${sentCount}, receiving ${recvCount}`;
-        els.targetAvailableMeta.className = 'text-xs text-blue-700';
+
+      const targetAvailableQtyEl = document.getElementById('targetAvailableQtyMeta');
+      if (targetAvailableQtyEl) {
+        targetAvailableQtyEl.textContent = `Available Qty: ${tgtRows.length.toLocaleString()}`;
+      }
+
+      const agg = computeAggregation();
+      const srcAgent = els.tradeSourceAgent?.value || state.modalSourceAgent || '__ALL__';
+      const isAllAgents = srcAgent === '__ALL__';
+      const ag = els.tradeAgreement?.value || state.modalAgreement || '';
+      const tgtAgent = els.tradeTargetAgent.value;
+      const retAg = els.swapReturnAgreement.value || '';
+
+      els.tradeModalError.classList.add('hidden');
+      if (els.executeTradeBtn) els.executeTradeBtn.disabled = false;
+
+      if (!ag) {
+        els.tradeModalError.textContent = 'Please select an Agreement Name.';
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
+        return;
+      }
+
+      if (!tgtAgent) {
+        els.tradeModalError.textContent = 'Please select a Target Agent.';
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
+        return;
+      }
+
+      if (!retAg) {
+        els.tradeModalError.textContent = `${tgtAgent} has no shared return agreement with quantity >= 1.`;
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
+        return;
+      }
+
+      if (retAg === ag) {
+        els.tradeModalError.textContent = `Sender cannot receive the same agreement name ("${ag}") in a swap. Choose a different return agreement.`;
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
+        return;
+      }
+
+      const sourcePreTradeQty = isAllAgents
+        ? agg.agents.reduce((sum, a) => sum + (agg.counts.get(a)?.get(ag) || 0), 0)
+        : agg.counts.get(srcAgent)?.get(ag) || 0;
+      const sourcePreTradeReturnQty = isAllAgents
+        ? agg.agents.reduce((sum, a) => sum + (agg.counts.get(a)?.get(retAg) || 0), 0)
+        : agg.counts.get(srcAgent)?.get(retAg) || 0;
+      const targetPreTradeQty = agg.counts.get(tgtAgent)?.get(retAg) || 0;
+      const targetPreTradeSentQty = agg.counts.get(tgtAgent)?.get(ag) || 0;
+
+      const sourcePostTradeQty = Math.max(0, sourcePreTradeQty - sentCount);
+      const sourcePostTradeReturnQty = sourcePreTradeReturnQty + recvCount;
+      const targetPostTradeQty = Math.max(0, targetPreTradeQty - recvCount);
+      const targetPostTradeSentQty = targetPreTradeSentQty + sentCount;
+
+      if (els.sourceOutputPreview) {
+        els.sourceOutputPreview.innerHTML = renderSwapOutputCard({
+          title: 'Sender Output',
+          agentLabel: isAllAgents ? 'All Agents' : srcAgent,
+          sentAgreement: ag,
+          sentQty: sentCount,
+          recvAgreement: retAg,
+          recvQty: recvCount,
+          sentBefore: sourcePreTradeQty,
+          sentAfter: sourcePostTradeQty,
+          recvBefore: sourcePreTradeReturnQty,
+          recvAfter: sourcePostTradeReturnQty,
+          accent: 'slate',
+        });
+      }
+
+      if (els.targetAvailableMeta) {
+        els.targetAvailableMeta.innerHTML = renderSwapOutputCard({
+          title: 'Recipient Output',
+          agentLabel: tgtAgent,
+          sentAgreement: retAg,
+          sentQty: recvCount,
+          recvAgreement: ag,
+          recvQty: sentCount,
+          sentBefore: targetPreTradeQty,
+          sentAfter: targetPostTradeQty,
+          recvBefore: targetPreTradeSentQty,
+          recvAfter: targetPostTradeSentQty,
+          accent: 'blue',
+        });
+      }
+
+      if (sentCount <= 0 || recvCount <= 0) {
+        els.tradeModalError.textContent = 'Enter quantities greater than 0 for both sending and receiving.';
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
+        return;
+      }
+      if (sentCount > srcRows.length) {
+        els.tradeModalError.textContent = `Cannot send ${sentCount}; only ${srcRows.length} available for "${ag}".`;
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
+        return;
+      }
+      if (recvCount > tgtRows.length) {
+        els.tradeModalError.textContent = `${tgtAgent} only has ${tgtRows.length} ticket(s) in "${retAg}".`;
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
+        return;
+      }
+      if (sentCount !== recvCount) {
+        els.tradeModalError.textContent = `1:1 swap mismatch: sending ${sentCount} ticket(s), but receiving ${recvCount}. Both sides must match.`;
+        els.tradeModalError.classList.remove('hidden');
+        if (els.executeTradeBtn) els.executeTradeBtn.disabled = true;
       }
     }
 
     function executeTrade() {
       const agg = computeAggregation();
-      const srcAgent = els.tradeSourceAgent.value;
+      const srcAgent = els.tradeSourceAgent?.value || state.modalSourceAgent || '__ALL__';
       const isAllAgents = srcAgent === '__ALL__';
-      const ag = els.tradeAgreement.value;
+      const ag = els.tradeAgreement?.value || state.modalAgreement || '';
       const tgtAgent = els.tradeTargetAgent.value;
       const retAg = els.swapReturnAgreement.value || '';
 
@@ -2157,7 +2354,10 @@
       const srcRows = getRowsForAgentAgreement(srcAgent, ag).filter(
         (r) => !(isAllAgents && (r[state.agentCol] || '').trim() === tgtAgent)
       );
+      const tgtRows = getRowsForAgentAgreement(tgtAgent, retAg);
+
       const sendQty = Math.max(0, parseInt(els.sourceQtyInput.value || '0', 10) || 0);
+      const recvQty = Math.max(0, parseInt(els.swapQtyInput.value || '0', 10) || 0);
 
       if (sendQty <= 0) {
         els.tradeModalError.textContent = 'Enter a quantity greater than 0 to send.';
@@ -2169,10 +2369,6 @@
         els.tradeModalError.classList.remove('hidden');
         return;
       }
-
-      const tgtRows = getRowsForAgentAgreement(tgtAgent, retAg);
-      const recvQty = Math.max(0, parseInt(els.swapQtyInput.value || '0', 10) || 0);
-
       if (recvQty <= 0) {
         els.tradeModalError.textContent = 'Enter a return quantity greater than 0 for the 1:1 swap.';
         els.tradeModalError.classList.remove('hidden');
@@ -2183,7 +2379,6 @@
         els.tradeModalError.classList.remove('hidden');
         return;
       }
-
       if (sendQty !== recvQty) {
         els.tradeModalError.textContent = `1:1 swap mismatch: sending ${sendQty} ticket(s), but receiving ${recvQty}. Both sides must match.`;
         els.tradeModalError.classList.remove('hidden');
@@ -2769,9 +2964,9 @@
     [els.sourceQtyInput, els.swapQtyInput].forEach((input) => {
       input?.addEventListener('input', () => {
         const agg = computeAggregation();
-        const srcAgent = els.tradeSourceAgent.value;
+        const srcAgent = els.tradeSourceAgent?.value || state.modalSourceAgent || '__ALL__';
         const isAllAgents = srcAgent === '__ALL__';
-        const ag = els.tradeAgreement.value;
+        const ag = els.tradeAgreement?.value || state.modalAgreement || '';
         const tgtAgent = els.tradeTargetAgent.value;
         const retAg = els.swapReturnAgreement.value || '';
 
@@ -2786,7 +2981,9 @@
     els.sourceTicketSearch?.addEventListener('input', () => refreshTradeModalLists());
 
     els.selectAllSourceBtn?.addEventListener('click', () => {
-      const srcRows = getRowsForAgentAgreement(els.tradeSourceAgent.value, els.tradeAgreement.value);
+      const ag = els.tradeAgreement?.value || state.modalAgreement || '';
+      const srcAgent = els.tradeSourceAgent?.value || state.modalSourceAgent || '__ALL__';
+      const srcRows = getRowsForAgentAgreement(srcAgent, ag);
       srcRows.forEach((r) => state.modalSelectedSourceIds.add(r.__rowId));
       refreshTradeModalLists();
     });
@@ -2797,6 +2994,28 @@
     });
 
     // Floating scroll-to-top visibility & smooth scroll
+    const syncDarkModeToggleUI = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (els.darkModeToggleBtn) {
+        els.darkModeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      }
+      if (els.darkModeIcon) {
+        els.darkModeIcon.textContent = isDark ? '☀️' : '🌙';
+      }
+      if (els.darkModeLabel) {
+        els.darkModeLabel.textContent = isDark ? 'Light' : 'Dark';
+      }
+    };
+
+    els.darkModeToggleBtn?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      } catch (_) {}
+      syncDarkModeToggleUI();
+    });
+    syncDarkModeToggleUI();
+
     const updateScrollToTopVisibility = () => {
       if (!els.scrollToTopBtn) return;
       if (window.scrollY > 240) {
